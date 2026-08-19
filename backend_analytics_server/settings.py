@@ -25,8 +25,15 @@ SECRET_KEY = "django-insecure-b#j_rdvkk(b!i-c$%o+pe6kvhxrtxs8f!srj_)-m8vtxz5!h*f
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "*",
+]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.app.github.dev", # Solo si utiliza Codespaces
+    "https://localhost:8000",
+    "http://127.0.0.1:8000"
+]
 
 # Application definition
 
@@ -132,3 +139,10 @@ MAILERS = {
 
 
 API_URL = 'https://jsonplaceholder.typicode.com/posts'
+
+...
+# Fallo: acceso sin autenticación
+LOGIN_URL = '/login/'
+
+# Éxito: luego de autenticación exitosa
+LOGIN_REDIRECT_URL = '/'
